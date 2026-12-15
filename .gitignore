@@ -1,0 +1,23 @@
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Node
+node_modules/
+*.log
+tsconfig.tsbuildinfo
+
+# env
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
