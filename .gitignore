@@ -9,7 +9,7 @@ node_modules/
 *.log
 tsconfig.tsbuildinfo
 
-# env
+# env (آدرس‌ها فقط از env می‌آیند، توکن/secret هیچ‌وقت در git)
 .env
 .env.local
 .env.development.local

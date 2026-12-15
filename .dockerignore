@@ -1,0 +1,7 @@
+# چیزهایی که هنگام build لازم ندارند — می‌گوید به docker برو (این را نده):
+node_modules
+.next
+.git
+.env*.local
+Dockerfile*
+.dockerignore
