@@ -9,7 +9,7 @@ type Notebook = { id: number; title: string; updatedAt: string };
 type Svc = { service: string; items: unknown[] };
 
 export default function Home() {
-  const { username } = useSession() ?? {}; // username from base hook (react-query)
+  const { user: user, loading: sessionLoading } = useSession(); // base hook → /v1/me
   const greet = useMzEvent("greeting"); // child→parent
   const [notebooks, setNotebooks] = useState<Notebook[]>([]);
   const [loading, setLoading] = useState(true);
@@ -42,7 +42,7 @@ export default function Home() {
           نسخه‌ی صورتی — این تغییر فقط در <strong>app-two</strong> است
         </div>
         <h1 style={{ color: "#831843" }}>
-          سلام {username ?? "…"} 👋
+          {sessionLoading ? "در حال خواندن…" : `سلام ${user?.username ?? ""} 👋`}
         </h1>
         <div style={{ marginBottom: 12 }}>
           <button
