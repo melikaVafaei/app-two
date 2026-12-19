@@ -1,10 +1,6 @@
-// یک ساختنِ کلاینت API در این اپ.
-// آدرس سرویس فقط از env می‌آید (قانون). در dev معمولاً از http://localhost/api/v1
-// استفاده می‌کنیم ولی اینجا فقط از env می‌خوانیم تا به هیچ host خاصی وصل نباشیم.
-import { createServiceClient } from "@mz/core";
+// This app's client + services. 401 guard lives in @mz/core (base); only URLs come from env.
+import { createServiceClient, createInstance } from "@mz/core";
 
-// در سمت سرور: از SERVICE_URL (env داخلی) استفاده می‌کنیم
-// در سمت کلاینت/مرورگر: از NEXT_PUBLIC_SERVICE_URL (قابل‌دسترس در مرورگر)
 const serviceUrl =
   (typeof window === "undefined"
     ? process.env.SERVICE_URL
@@ -12,13 +8,10 @@ const serviceUrl =
 
 export const api = createServiceClient({
   serviceUrl,
-  basePath: "/app-two",
-  // گارد مرکزی: اگر ۴۰۱ بیاید به صفحه‌ی loginِ همین اپ برو
-  onUnauthorized: () => {
-    if (typeof window !== "undefined") {
-      window.location.href = "/app-two/login";
-    }
-  },
+  basePath: "",
 });
 
-export default api;
+// services are defined relative to this app; the central gateway routes to their backend
+export const taskManager = createInstance({ microAddress: "/task-manager" });
+export const messenger = createInstance({ microAddress: "/messenger" });
+export const billing = createInstance({ microAddress: "/billing" });

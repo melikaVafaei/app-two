@@ -10,6 +10,7 @@
   "dependencies": {
     "@mz/core": "file:../shared/core",
     "@mz/ui-shared": "file:../shared/ui-shared",
+    "@tanstack/react-query": "^5.108.9",
     "next": "^15.4.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
