@@ -4,7 +4,7 @@ import { createServiceClient, createInstance } from "@mz/core";
 const serviceUrl =
   (typeof window === "undefined"
     ? process.env.SERVICE_URL
-    : process.env.NEXT_PUBLIC_SERVICE_URL) ?? "";
+    : process.env.NEXT_PUBLIC_SERVICE_URL) ?? "/api/v1";
 
 export const api = createServiceClient({
   serviceUrl,

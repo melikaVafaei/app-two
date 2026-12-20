@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withMz } from "@mz/core/next";
 
 const nextConfig: NextConfig = {
   // basePath: all routes of this app live under /app-two
@@ -23,4 +24,4 @@ const nextConfig: NextConfig = {
   output: "standalone",
 };
 
-export default nextConfig;
+export default withMz(nextConfig);
